@@ -1,0 +1,37 @@
+---
+import type { Locale } from '../types/i18n';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+const otherLocale: Locale = locale === 'es' ? 'en' : 'es';
+const otherUrl = otherLocale === 'es' ? base : `${base}en/`;
+const label = otherLocale === 'en' ? 'EN' : 'ES';
+const ariaLabel = otherLocale === 'en' ? 'Switch to English' : 'Cambiar a Español';
+---
+
+<a href={otherUrl} class="lang-btn" aria-label={ariaLabel}>{label}</a>
+
+<style>
+	.lang-btn {
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--text-medium);
+		padding: 0.25rem 0.65rem;
+		border: 1px solid var(--pale-slate);
+		border-radius: 4px;
+		transition: color 0.2s ease, border-color 0.2s ease;
+		white-space: nowrap;
+	}
+
+	.lang-btn:hover {
+		color: var(--text-dark);
+		border-color: var(--rosy-granite);
+	}
+</style>

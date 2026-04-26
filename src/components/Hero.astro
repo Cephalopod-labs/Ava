@@ -1,19 +1,28 @@
 ---
+import { getTranslation } from '../utils/i18n';
+import type { Locale } from '../types/i18n';
+
+interface Props {
+	locale?: Locale;
+}
+
+const { locale = 'es' } = Astro.props;
+const t = getTranslation(locale);
 ---
 
 <section class="hero">
 	<div class="hero-overlay"></div>
 	<div class="hero-content">
-		<p class="hero-pre animate-fade-in-up delay-1">Nueva Colección 2026</p>
+		<p class="hero-pre animate-fade-in-up delay-1">{t.hero.pretitle}</p>
 		<h1 class="hero-title animate-fade-in-up delay-2">
-			Diseñada para<br />
-			<em>resaltar tu belleza</em>
+			{t.hero.titleMain}<br />
+			<em>{t.hero.titleEmphasis}</em>
 		</h1>
 		<p class="hero-subtitle animate-fade-in-up delay-3">
-			Trajes de baño únicos que combinan elegancia, comodidad y estilo para cada momento bajo el sol.
+			{t.hero.subtitle}
 		</p>
 		<a href="#productos" class="hero-cta animate-fade-in-up delay-4">
-			Explorar colección
+			{t.hero.cta}
 			<svg width="16" height="16" viewBox="0 0 16 16" fill="none">
 				<path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 			</svg>

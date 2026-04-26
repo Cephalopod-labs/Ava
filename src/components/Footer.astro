@@ -1,5 +1,14 @@
 ---
 import whatsappConfig from '../config/whatsapp.json';
+import { getTranslation } from '../utils/i18n';
+import type { Locale } from '../types/i18n';
+
+interface Props {
+	locale?: Locale;
+}
+
+const { locale = 'es' } = Astro.props;
+const t = getTranslation(locale);
 ---
 
 <footer class="footer" id="contacto">
@@ -7,37 +16,37 @@ import whatsappConfig from '../config/whatsapp.json';
 		<div class="footer-brand">
 			<div class="footer-logo">
 				<span class="logo-text">Ava</span>
-				<span class="logo-tagline">swimwear</span>
+				<span class="logo-tagline">{t.header.logoTagline}</span>
 			</div>
 			<p class="footer-desc">
-				Trajes de baño diseñados para resaltar tu belleza natural. Cada pieza, una declaración de estilo.
+				{t.footer.description}
 			</p>
 		</div>
 
 		<div class="footer-links">
-			<h4>Colección</h4>
-			<a href="#productos">Bikinis</a>
-			<a href="#productos">Enterizos</a>
-			<a href="#productos">Nuevos</a>
+			<h4>{t.footer.sections.collection.title}</h4>
+			<a href="#productos">{t.footer.sections.collection.bikinis}</a>
+			<a href="#productos">{t.footer.sections.collection.onepieces}</a>
+			<a href="#productos">{t.footer.sections.collection.newArrivals}</a>
 		</div>
 
 		<div class="footer-links">
-			<h4>Ayuda</h4>
-			<a href="#">Guía de tallas</a>
-			<a href="#">Envíos</a>
-			<a href="#">Devoluciones</a>
+			<h4>{t.footer.sections.help.title}</h4>
+			<a href="#">{t.footer.sections.help.sizes}</a>
+			<a href="#">{t.footer.sections.help.shipping}</a>
+			<a href="#">{t.footer.sections.help.returns}</a>
 		</div>
 
 		<div class="footer-links">
-			<h4>Contáctanos</h4>
-			<a href="https://www.instagram.com/swimwear.ava?igsh=eGFoazZ6ejZkcXly" target="_blank" rel="noopener">Instagram</a>
-			<a href={`https://wa.me/${whatsappConfig.number}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-			<a href="#">Email</a>
+			<h4>{t.footer.sections.contact.title}</h4>
+			<a href="https://www.instagram.com/swimwear.ava?igsh=eGFoazZ6ejZkcXly" target="_blank" rel="noopener">{t.footer.sections.contact.instagram}</a>
+			<a href={`https://wa.me/${whatsappConfig.number}`} target="_blank" rel="noopener noreferrer">{t.footer.sections.contact.whatsapp}</a>
+			<a href="#">{t.footer.sections.contact.email}</a>
 		</div>
 	</div>
 
 	<div class="footer-bottom">
-		<p>&copy; 2026 Ava Swimwear. Panamá. Todos los derechos reservados.</p>
+		<p>{t.footer.copyright}</p>
 	</div>
 </footer>
 
