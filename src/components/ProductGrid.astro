@@ -1,6 +1,15 @@
 ---
 import whatsappConfig from '../config/whatsapp.json';
 import products from '../config/products.json';
+import { getTranslation } from '../utils/i18n';
+import type { Locale } from '../types/i18n';
+
+interface Props {
+	locale?: Locale;
+}
+
+const { locale = 'es' } = Astro.props;
+const t = getTranslation(locale);
 
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
@@ -8,24 +17,24 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 
 <section class="products-section" id="productos">
 	<div class="section-header reveal">
-		<p class="section-pre">Nuestra Colección</p>
-		<h2 class="section-title">Encuentra tu estilo perfecto</h2>
+		<p class="section-pre">{t.productGrid.section.pretitle}</p>
+		<h2 class="section-title">{t.productGrid.section.title}</h2>
 	</div>
 
 	<div class="controls reveal">
 		<div class="filters">
-			<button class="filter-btn active" data-filter="todos">Todos</button>
-			<button class="filter-btn" data-filter="bikini">Bikinis</button>
-			<button class="filter-btn" data-filter="enterizo">Enterizos</button>
+			<button class="filter-btn active" data-filter="todos">{t.productGrid.filters.all}</button>
+			<button class="filter-btn" data-filter="bikini">{t.productGrid.filters.bikini}</button>
+			<button class="filter-btn" data-filter="enterizo">{t.productGrid.filters.onepiece}</button>
 		</div>
 
 		<div class="sort-wrapper">
 			<select class="sort-select" id="sortSelect">
-				<option value="default">Ordenar por</option>
-				<option value="price-asc">Precio: menor a mayor</option>
-				<option value="price-desc">Precio: mayor a menor</option>
-				<option value="name-asc">Nombre: A - Z</option>
-				<option value="name-desc">Nombre: Z - A</option>
+				<option value="default">{t.productGrid.sort.default}</option>
+				<option value="price-asc">{t.productGrid.sort.priceAsc}</option>
+				<option value="price-desc">{t.productGrid.sort.priceDesc}</option>
+				<option value="name-asc">{t.productGrid.sort.nameAsc}</option>
+				<option value="name-desc">{t.productGrid.sort.nameDesc}</option>
 			</select>
 		</div>
 	</div>
@@ -39,18 +48,17 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 				data-price={product.price}
 				data-name={product.name}
 				data-gallery={JSON.stringify(product.gallery.map((img: string) => `${base}${img.replace(/^\//, '')}`))}
-
 				style={`animation-delay: ${i * 0.08}s`}
 			>
 				<div class="card-image-wrapper">
 					<img
 						src={`${base}${product.image.replace(/^\//, '')}`}
-						alt={`${product.name} — Traje de baño Ava Swimwear, $${product.price}.00 USD`}
+						alt={`${product.name} — ${t.productGrid.product.altTemplate.replace('{name}', product.name).replace('${price}', String(product.price))}`}
 						loading="lazy"
 						class="card-image"
 					/>
 					<div class="card-overlay">
-						<button class="quick-view-btn" data-product-id={product.id}>Vista rápida</button>
+						<button class="quick-view-btn" data-product-id={product.id}>{t.productGrid.modal.quickView}</button>
 					</div>
 					{product.tag && <span class="card-tag">{product.tag}</span>}
 				</div>
@@ -64,13 +72,13 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 		))}
 	</div>
 
-	<p class="no-results" id="noResults">No se encontraron productos con ese filtro.</p>
+	<p class="no-results" id="noResults">{t.productGrid.noResults}</p>
 </section>
 
 <!-- Modal -->
 <div class="modal-backdrop" id="modalBackdrop">
 	<div class="modal" id="productModal">
-		<button class="modal-close" id="modalClose" aria-label="Cerrar">
+		<button class="modal-close" id="modalClose" aria-label={t.productGrid.modal.close}>
 			<svg width="20" height="20" viewBox="0 0 20 20" fill="none">
 				<path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
 			</svg>
@@ -79,12 +87,12 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 		<div class="modal-gallery">
 			<div class="modal-main-image">
 				<img id="modalMainImg" src="" alt="" />
-				<button class="gallery-nav gallery-prev" id="galleryPrev" aria-label="Anterior">
+				<button class="gallery-nav gallery-prev" id="galleryPrev" aria-label={t.productGrid.modal.galleryNavPrev}>
 					<svg width="20" height="20" viewBox="0 0 20 20" fill="none">
 						<path d="M12 4l-6 6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 					</svg>
 				</button>
-				<button class="gallery-nav gallery-next" id="galleryNext" aria-label="Siguiente">
+				<button class="gallery-nav gallery-next" id="galleryNext" aria-label={t.productGrid.modal.galleryNavNext}>
 					<svg width="20" height="20" viewBox="0 0 20 20" fill="none">
 						<path d="M8 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 					</svg>
@@ -97,21 +105,20 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 			<h2 class="modal-product-name" id="modalName"></h2>
 			<p class="modal-product-price" id="modalPrice"></p>
 			<p class="modal-product-desc">
-				Traje de baño elaborado con telas de alta calidad, suaves al tacto y resistentes al sol y al agua.
-				Diseñado para resaltar tu belleza natural con un ajuste perfecto.
+				{t.productGrid.modal.productDescription}
 			</p>
 			<div class="modal-details">
 				<div class="modal-detail">
-					<span class="detail-label">Material</span>
-					<span class="detail-value">Lycra premium</span>
+					<span class="detail-label">{t.productGrid.modal.detail.material}</span>
+					<span class="detail-value">{t.productGrid.modal.values.lycra}</span>
 				</div>
 				<div class="modal-detail">
-					<span class="detail-label">Cuidado</span>
-					<span class="detail-value">Lavar a mano, secar a la sombra</span>
+					<span class="detail-label">{t.productGrid.modal.detail.care}</span>
+					<span class="detail-value">{t.productGrid.modal.values.handWash}</span>
 				</div>
 				<div class="modal-detail">
-					<span class="detail-label">Envío</span>
-					<span class="detail-value">Gratis a nivel nacional</span>
+					<span class="detail-label">{t.productGrid.modal.detail.shipping}</span>
+					<span class="detail-value">{t.productGrid.modal.values.freeShipping}</span>
 				</div>
 			</div>
 			<a href="#" class="modal-cta" id="modalCta" target="_blank" rel="noopener noreferrer"
@@ -120,7 +127,7 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 				<svg width="16" height="16" viewBox="0 0 16 16" fill="none">
 					<path d="M8 0C3.58 0 0 3.58 0 8c0 1.41.37 2.74 1.02 3.89L0 16l4.2-1.01A7.96 7.96 0 008 16c4.42 0 8-3.58 8-8s-3.58-8-8-8zm4.07 11.27c-.18.5-.89.92-1.44 1.04-.39.08-.89.15-2.59-.56-2.17-.9-3.56-3.1-3.67-3.24-.1-.15-.87-1.16-.87-2.21s.55-1.57.75-1.78c.2-.22.43-.27.58-.27h.42c.13 0 .31-.05.49.37.18.43.62 1.51.67 1.62.05.11.09.24.02.38-.07.15-.1.24-.2.36-.1.13-.22.28-.31.38-.1.1-.21.22-.09.43.12.21.53.88 1.14 1.42.78.7 1.44.91 1.65 1.01.2.1.32.09.44-.05.12-.15.5-.58.63-.78.14-.2.27-.17.46-.1.18.07 1.17.55 1.37.65.2.1.33.15.38.23.05.09.05.5-.13 1z" fill="currentColor"/>
 				</svg>
-				Consultar disponibilidad
+				{t.productGrid.modal.ctaButton}
 				<svg width="16" height="16" viewBox="0 0 16 16" fill="none">
 					<path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 				</svg>

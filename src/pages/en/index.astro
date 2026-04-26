@@ -1,0 +1,36 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Hero from '../../components/Hero.astro';
+import ProductGrid from '../../components/ProductGrid.astro';
+import About from '../../components/About.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<Layout locale="en">
+	<Header locale="en" />
+	<Hero locale="en" />
+	<ProductGrid locale="en" />
+	<About locale="en" />
+	<Footer locale="en" />
+</Layout>
+
+<script>
+	const revealElements = document.querySelectorAll('.reveal');
+
+	const observer = new IntersectionObserver(
+		(entries) => {
+			entries.forEach((entry) => {
+				if (entry.isIntersecting) {
+					entry.target.classList.add('visible');
+				}
+			});
+		},
+		{
+			threshold: 0.1,
+			rootMargin: '0px 0px -50px 0px',
+		}
+	);
+
+	revealElements.forEach((el) => observer.observe(el));
+</script>

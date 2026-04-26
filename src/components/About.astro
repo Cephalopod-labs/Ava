@@ -1,4 +1,14 @@
 ---
+import { getTranslation } from '../utils/i18n';
+import type { Locale } from '../types/i18n';
+
+interface Props {
+	locale?: Locale;
+}
+
+const { locale = 'es' } = Astro.props;
+const t = getTranslation(locale);
+
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 ---
@@ -6,48 +16,45 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 <section class="about" id="nosotros">
 	<div class="about-inner">
 		<div class="about-content reveal">
-			<p class="section-pre">Nuestra Historia</p>
-			<h2 class="section-title">Hecha para ti</h2>
+			<p class="section-pre">{t.about.section.pretitle}</p>
+			<h2 class="section-title">{t.about.section.title}</h2>
 			<p class="about-text">
-				En <strong>Ava</strong>, creemos que cada mujer merece sentirse segura y hermosa.
-				Nuestros trajes de baño están diseñados con amor, cuidando cada detalle
-				para ofrecer piezas que se adaptan a tu cuerpo y resaltan tu confianza.
+				{t.about.paragraph1}
 			</p>
 			<p class="about-text">
-				Cada pieza es elaborada con telas de alta calidad, suaves al tacto y
-				resistentes al sol y al agua, para que disfrutes de cada momento sin preocupaciones.
+				{t.about.paragraph2}
 			</p>
 			<div class="about-features">
 				<div class="feature">
-					<div class="feature-icon">
+					<div class="feature-icon" aria-label={t.about.features.love.iconTitle}>
 						<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
 							<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke-linecap="round" stroke-linejoin="round"/>
 						</svg>
 					</div>
-					<p class="feature-label">Hecho con amor</p>
+					<p class="feature-label">{t.about.features.love.label}</p>
 				</div>
 				<div class="feature">
-					<div class="feature-icon">
+					<div class="feature-icon" aria-label={t.about.features.quality.iconTitle}>
 						<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
 							<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round"/>
 						</svg>
 					</div>
-					<p class="feature-label">Alta calidad</p>
+					<p class="feature-label">{t.about.features.quality.label}</p>
 				</div>
 				<div class="feature">
-					<div class="feature-icon">
+					<div class="feature-icon" aria-label={t.about.features.shipping.iconTitle}>
 						<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
 							<circle cx="12" cy="12" r="10"/>
 							<path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
 						</svg>
 					</div>
-					<p class="feature-label">Envío en Panamá</p>
+					<p class="feature-label">{t.about.features.shipping.label}</p>
 				</div>
 			</div>
 		</div>
 		<div class="about-visual reveal">
 			<div class="visual-card">
-				<img src={`${base}swimsuits/onepiece-teal.png`} alt="Enterizo Teal con Volantes — Ava Swimwear, trajes de baño en Panamá" loading="lazy" />
+				<img src={`${base}swimsuits/onepiece-teal.png`} alt={t.about.imageAlt} loading="lazy" />
 			</div>
 		</div>
 	</div>

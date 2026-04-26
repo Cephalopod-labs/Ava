@@ -1,27 +1,30 @@
 ---
+import { getTranslation } from '../utils/i18n';
+import type { Locale } from '../types/i18n';
 import products from '../config/products.json';
 
 interface Props {
 	title?: string;
 	description?: string;
+	locale?: Locale;
 }
 
-const {
-	title = 'Ava Swimwear — Trajes de Baño en Panamá',
-	description = 'Ava Swimwear: trajes de baño, bikinis y enterizos diseñados para resaltar tu belleza natural. Envío gratis en Panamá. Compra por WhatsApp.',
-} = Astro.props;
+const { locale = 'es' } = Astro.props;
+const t = getTranslation(locale);
+
+const { title = t.meta.title, description = t.meta.description } = Astro.props;
 
 const siteUrl = import.meta.env.SITE || 'https://cephalopod-labs.github.io';
 const rawBase = import.meta.env.BASE_URL;
 const baseUrl = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
-const canonicalUrl = `${siteUrl}${baseUrl}`;
+const canonicalUrl = locale === 'es' ? `${siteUrl}${baseUrl}` : `${siteUrl}${baseUrl}en/`;
 const ogImage = `${siteUrl}${baseUrl}swimsuits/bikini-mint.jpg`;
 
 const productSchemas = products.map(product => ({
 	"@type": "Product",
 	"name": product.name,
 	"image": `${siteUrl}${baseUrl}${product.image.replace(/^\//, '')}`,
-	"description": `${product.name} — Traje de baño Ava Swimwear. Material Lycra premium, envío gratis en Panamá.`,
+	"description": `${product.name} — ${t.productGrid.modal.productDescription}`,
 	"brand": {
 		"@type": "Brand",
 		"name": "Ava Swimwear"
@@ -37,7 +40,7 @@ const productSchemas = products.map(product => ({
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={locale}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -59,7 +62,7 @@ const productSchemas = products.map(product => ({
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={ogImage} />
 		<meta property="og:url" content={canonicalUrl} />
-		<meta property="og:locale" content="es_PA" />
+		<meta property="og:locale" content={locale === 'es' ? 'es_PA' : 'en_US'} />
 		<meta property="og:site_name" content="Ava Swimwear" />
 
 		<!-- Twitter Card -->
@@ -68,8 +71,11 @@ const productSchemas = products.map(product => ({
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImage} />
 
-		<!-- Keywords (supplementary) -->
-		<meta name="keywords" content="trajes de baño Panamá, bikini Panamá, enterizo, swimwear, Ava Swimwear, ropa de playa, moda playa Panamá" />
+		<!-- Keywords -->
+		{locale === 'es'
+			? <meta name="keywords" content="trajes de baño Panamá, bikini Panamá, enterizo, swimwear, Ava Swimwear, ropa de playa, moda playa Panamá" />
+			: <meta name="keywords" content="Panama swimwear, bikini Panama, one-piece swimsuit, swimwear online, Ava Swimwear" />
+		}
 
 		<!-- Fonts -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -85,7 +91,7 @@ const productSchemas = products.map(product => ({
 					"name": "Ava Swimwear",
 					"url": canonicalUrl,
 					"logo": `${siteUrl}${baseUrl}favicon.svg`,
-					"description": "Trajes de baño diseñados para resaltar tu belleza natural. Envío gratis en Panamá.",
+					"description": t.meta.description,
 					"address": {
 						"@type": "PostalAddress",
 						"addressCountry": "PA"
@@ -96,7 +102,7 @@ const productSchemas = products.map(product => ({
 					"name": "Ava Swimwear",
 					"url": canonicalUrl,
 					"description": description,
-					"inLanguage": "es"
+					"inLanguage": locale
 				},
 				...productSchemas
 			]

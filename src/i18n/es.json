@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "title": "Ava Swimwear — Trajes de Baño en Panamá",
+    "description": "Trajes de baño diseñados para resaltar tu belleza natural. Envío gratis en Panamá."
+  },
+  "header": {
+    "logoTagline": "swimwear",
+    "nav": {
+      "collection": "Colección",
+      "about": "Nosotros",
+      "contact": "Contacto"
+    }
+  },
+  "hero": {
+    "pretitle": "Nueva Colección 2026",
+    "titleMain": "Diseñada para",
+    "titleEmphasis": "resaltar tu belleza",
+    "subtitle": "Trajes de baño únicos que combinan elegancia, comodidad y estilo para cada momento bajo el sol.",
+    "cta": "Explorar colección"
+  },
+  "productGrid": {
+    "section": {
+      "pretitle": "Nuestra Colección",
+      "title": "Encuentra tu estilo perfecto"
+    },
+    "filters": {
+      "all": "Todos",
+      "bikini": "Bikinis",
+      "onepiece": "Enterizos"
+    },
+    "sort": {
+      "default": "Ordenar por",
+      "priceAsc": "Precio: menor a mayor",
+      "priceDesc": "Precio: mayor a menor",
+      "nameAsc": "Nombre: A - Z",
+      "nameDesc": "Nombre: Z - A"
+    },
+    "product": {
+      "altTemplate": "{name} — Traje de baño Ava Swimwear, ${price}.00 USD"
+    },
+    "noResults": "No se encontraron productos con ese filtro.",
+    "modal": {
+      "quickView": "Vista rápida",
+      "close": "Cerrar",
+      "galleryNavPrev": "Anterior",
+      "galleryNavNext": "Siguiente",
+      "productDescription": "Traje de baño elaborado con telas de alta calidad, suaves al tacto y resistentes al sol y al agua. Diseñado para resaltar tu belleza natural con un ajuste perfecto.",
+      "detail": {
+        "material": "Material",
+        "care": "Cuidado",
+        "shipping": "Envío"
+      },
+      "values": {
+        "lycra": "Lycra premium",
+        "handWash": "Lavar a mano, secar a la sombra",
+        "freeShipping": "Gratis a nivel nacional"
+      },
+      "ctaButton": "Consultar disponibilidad"
+    }
+  },
+  "about": {
+    "section": {
+      "pretitle": "Nuestra Historia",
+      "title": "Hecha para ti"
+    },
+    "paragraph1": "En Ava, creemos que cada mujer merece sentirse segura y hermosa. Nuestros trajes de baño están diseñados con amor, cuidando cada detalle para ofrecer piezas que se adaptan a tu cuerpo y resaltan tu confianza.",
+    "paragraph2": "Cada pieza es elaborada con telas de alta calidad, suaves al tacto y resistentes al sol y al agua, para que disfrutes de cada momento sin preocupaciones.",
+    "features": {
+      "love": { "label": "Hecho con amor", "iconTitle": "Amor" },
+      "quality": { "label": "Alta calidad", "iconTitle": "Calidad" },
+      "shipping": { "label": "Envío en Panamá", "iconTitle": "Panamá" }
+    },
+    "imageAlt": "Enterizo Teal con Volantes — Ava Swimwear, trajes de baño en Panamá"
+  },
+  "footer": {
+    "description": "Trajes de baño diseñados para resaltar tu belleza natural. Cada pieza, una declaración de estilo.",
+    "sections": {
+      "collection": {
+        "title": "Colección",
+        "bikinis": "Bikinis",
+        "onepieces": "Enterizos",
+        "newArrivals": "Nuevos"
+      },
+      "help": {
+        "title": "Ayuda",
+        "sizes": "Guía de tallas",
+        "shipping": "Envíos",
+        "returns": "Devoluciones"
+      },
+      "contact": {
+        "title": "Contáctanos",
+        "instagram": "Instagram",
+        "whatsapp": "WhatsApp",
+        "email": "Email"
+      }
+    },
+    "copyright": "© 2026 Ava Swimwear. Panamá. Todos los derechos reservados."
+  },
+  "accessibility": {
+    "menuToggleOpen": "Abrir menú",
+    "menuToggleClosed": "Cerrar menú"
+  }
+}

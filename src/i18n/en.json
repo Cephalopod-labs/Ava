@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "title": "Ava Swimwear — Swimwear in Panama",
+    "description": "Swimwear designed to highlight your natural beauty. Free shipping in Panama."
+  },
+  "header": {
+    "logoTagline": "swimwear",
+    "nav": {
+      "collection": "Collection",
+      "about": "About Us",
+      "contact": "Contact"
+    }
+  },
+  "hero": {
+    "pretitle": "New Collection 2026",
+    "titleMain": "Designed to",
+    "titleEmphasis": "highlight your beauty",
+    "subtitle": "Unique swimwear that combines elegance, comfort and style for every moment under the sun.",
+    "cta": "Explore collection"
+  },
+  "productGrid": {
+    "section": {
+      "pretitle": "Our Collection",
+      "title": "Find your perfect style"
+    },
+    "filters": {
+      "all": "All",
+      "bikini": "Bikinis",
+      "onepiece": "One-Pieces"
+    },
+    "sort": {
+      "default": "Sort by",
+      "priceAsc": "Price: Low to High",
+      "priceDesc": "Price: High to Low",
+      "nameAsc": "Name: A - Z",
+      "nameDesc": "Name: Z - A"
+    },
+    "product": {
+      "altTemplate": "{name} — Ava Swimwear swimsuit, ${price}.00 USD"
+    },
+    "noResults": "No products found with that filter.",
+    "modal": {
+      "quickView": "Quick view",
+      "close": "Close",
+      "galleryNavPrev": "Previous",
+      "galleryNavNext": "Next",
+      "productDescription": "Swimsuit made from high-quality, soft fabrics that are sun and water resistant. Designed to highlight your natural beauty with a perfect fit.",
+      "detail": {
+        "material": "Material",
+        "care": "Care",
+        "shipping": "Shipping"
+      },
+      "values": {
+        "lycra": "Premium Lycra",
+        "handWash": "Hand wash, dry in shade",
+        "freeShipping": "Free nationwide shipping"
+      },
+      "ctaButton": "Check availability"
+    }
+  },
+  "about": {
+    "section": {
+      "pretitle": "Our Story",
+      "title": "Made for you"
+    },
+    "paragraph1": "At Ava, we believe every woman deserves to feel confident and beautiful. Our swimwear is designed with love, carefully crafted to offer pieces that fit your body and enhance your confidence.",
+    "paragraph2": "Each piece is made from high-quality fabrics that are soft to the touch and resistant to sun and water, so you can enjoy every moment without worries.",
+    "features": {
+      "love": { "label": "Made with love", "iconTitle": "Love" },
+      "quality": { "label": "High quality", "iconTitle": "Quality" },
+      "shipping": { "label": "Shipping in Panama", "iconTitle": "Panama" }
+    },
+    "imageAlt": "Teal One-Piece Swimsuit — Ava Swimwear, swimwear in Panama"
+  },
+  "footer": {
+    "description": "Swimwear designed to highlight your natural beauty. Every piece is a style statement.",
+    "sections": {
+      "collection": {
+        "title": "Collection",
+        "bikinis": "Bikinis",
+        "onepieces": "One-Pieces",
+        "newArrivals": "New"
+      },
+      "help": {
+        "title": "Help",
+        "sizes": "Size Guide",
+        "shipping": "Shipping",
+        "returns": "Returns"
+      },
+      "contact": {
+        "title": "Contact",
+        "instagram": "Instagram",
+        "whatsapp": "WhatsApp",
+        "email": "Email"
+      }
+    },
+    "copyright": "© 2026 Ava Swimwear. Panama. All rights reserved."
+  },
+  "accessibility": {
+    "menuToggleOpen": "Open menu",
+    "menuToggleClosed": "Close menu"
+  }
+}
